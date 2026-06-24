@@ -1,149 +1,210 @@
 import "./App.css";
 
-export default function App() {
-  const whatsapp = "https://wa.me/523330000000";
+const whatsappNumber = "523330000000";
+const whatsappMessage = encodeURIComponent(
+  "Hola La Lonche, quiero hacer un pedido. ¿Me compartes disponibilidad?"
+);
+const whatsapp = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+const maps = "https://maps.google.com?q=La%20Lonche";
 
+const lonches = [
+  {
+    name: "De pierna",
+    description: "Pierna jugosa, verduras frescas y el sazón clásico de la casa.",
+    price: "$55",
+    image: "/lonche-pierna.jpg",
+  },
+  {
+    name: "De jamón",
+    description: "Jamón, queso, vegetales y aderezo para un lonche bien cumplidor.",
+    price: "$55",
+    image: "/lonche-jamon.jpg",
+  },
+  {
+    name: "Panela / queso de puerco",
+    description: "Preparado con panela o queso de puerco, cebolla, jitomate y chile.",
+    price: "$55",
+    image: "/lonche-panela.jpg",
+  },
+];
+
+const specialties = [
+  {
+    name: "Toritos",
+    description: "Tortillas doraditas con relleno antojable y salsa para acompañar.",
+    price: "$55",
+    image: "/toritos.jpg",
+  },
+  {
+    name: "Sincronizada",
+    description: "Jamón, queso y tortilla caliente: sencilla, rica y bien servida.",
+    price: "$45",
+    image: "/sincronizada.jpg",
+  },
+  {
+    name: "Ojo alegre",
+    description: "Postre fresco con mango, pepino y dulces para cerrar con antojo.",
+    price: "$35",
+    image: "/ojo-alegre.jpg",
+  },
+];
+
+const aguas = [
+  "Arroz",
+  "Coco",
+  "Horchata fresa",
+  "Kaluha",
+  "Jamaica",
+  "Limón y chía",
+  "Lima",
+  "Tamarindo",
+  "Piña con hierbabuena",
+  "Guayaba",
+];
+
+function App() {
   return (
     <div className="app">
-      <nav className="navbar">
-        <h2>Sabor Local</h2>
-        <div>
-          <a href="#menu">Menú</a>
-          <a href="#galeria">Galería</a>
-          <a href="#ubicacion">Ubicación</a>
-          <a href={whatsapp} target="_blank">Pedir</a>
+      <nav className="navbar" aria-label="Navegación principal">
+        <a className="brand" href="#inicio">
+          <img src="/logo.png" alt="Logo La Lonche" />
+          <span>La Lonche</span>
+        </a>
+        <div className="nav-links">
+          <a href="#lonches">Lonches</a>
+          <a href="#aguas">Aguas</a>
+          <a href="#pedidos">Pedidos</a>
         </div>
       </nav>
 
-      <header className="hero">
+      <header className="hero" id="inicio">
+        <div className="hero-badge">Menú urbano · Hecho al momento</div>
         <div className="hero-content">
-          <span>Promos disponibles hoy</span>
-          <h1>Comida deliciosa, rápida y hecha con cariño</h1>
-          <p>Platillos frescos, porciones generosas y servicio para llevar.</p>
+          <p className="eyebrow">Lonchería / bebidas / antojos</p>
+          <h1>La Lonche</h1>
+          <p className="hero-copy">Lonches, aguas frescas y antojos para disfrutar.</p>
           <div className="hero-buttons">
-            <a href={whatsapp} target="_blank">Pedir por WhatsApp</a>
-            <a href="#menu" className="secondary">Ver menú</a>
+            <a className="button primary" href="#lonches">Ver menú</a>
+            <a className="button dark" href={whatsapp} target="_blank" rel="noreferrer">
+              Pedir por WhatsApp
+            </a>
           </div>
+        </div>
+        <div className="hero-menu-card" aria-label="Resumen del menú">
+          <span>Desde</span>
+          <strong>$20</strong>
+          <p>Aguas frescas, lonches y especialidades para llevar.</p>
         </div>
       </header>
 
-      <section className="info">
-        <div className="card">
-          <h3>📍 Ubicación</h3>
-          <p>Agrega aquí la dirección del negocio</p>
-        </div>
-        <div className="card">
-          <h3>🕒 Horario</h3>
-          <p>Lunes a domingo · 12:00 PM - 10:00 PM</p>
-        </div>
-        <div className="card">
-          <h3>📞 Contacto</h3>
-          <p>333 000 0000</p>
-        </div>
-      </section>
+      <main>
+        <section className="section menu-section" id="lonches">
+          <p className="section-label">Lonches</p>
+          <h2>Los clásicos de La Lonche</h2>
+          <div className="cards-grid">
+            {lonches.map((item) => (
+              <MenuCard key={item.name} {...item} />
+            ))}
+          </div>
+        </section>
 
-      <section className="menu" id="menu">
-        <p className="section-label">Menú</p>
-        <h2>Lo favorito de la casa</h2>
+        <section className="section specials" id="especialidades">
+          <p className="section-label">Especialidades</p>
+          <h2>Antojos para completar tu pedido</h2>
+          <div className="cards-grid">
+            {specialties.map((item) => (
+              <MenuCard key={item.name} {...item} />
+            ))}
+          </div>
+        </section>
 
-        <div className="menu-grid">
-          <FoodCard
-            img="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
-            title="Hamburguesa BBQ"
-            desc="Carne jugosa, queso, tocino, papas y bebida."
-            price="$149"
-          />
-          <FoodCard
-            img="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?q=80&w=800&auto=format&fit=crop"
-            title="Tacos Especiales"
-            desc="Orden de tacos con salsa de la casa."
-            price="$99"
-          />
-          <FoodCard
-            img="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=800&auto=format&fit=crop"
-            title="Combo Familiar"
-            desc="Ideal para compartir entre 3 o 4 personas."
-            price="$299"
-          />
-        </div>
-      </section>
+        <section className="section drinks" id="aguas">
+          <div className="drinks-content">
+            <p className="section-label">Aguas de sabor</p>
+            <h2>Frescas, coloridas y bien heladas</h2>
+            <div className="chips">
+              {aguas.map((flavor) => (
+                <span key={flavor}>{flavor}</span>
+              ))}
+            </div>
+            <div className="price-row">
+              <PricePill label="Medio litro" price="$20" />
+              <PricePill label="Litro" price="$28" />
+            </div>
+          </div>
+          <div className="image-panel aguas-panel" role="img" aria-label="Aguas frescas de sabores" />
+        </section>
 
-      <section className="gallery" id="galeria">
-        <p className="section-label">Galería</p>
-        <h2>Nuestros platillos</h2>
+        <section className="section soda" id="refrescos">
+          <div className="image-panel refrescos-panel" role="img" aria-label="Refrescos Coca-Cola" />
+          <div>
+            <p className="section-label">Refrescos</p>
+            <h2>Refrescos de la familia Coca-Cola</h2>
+            <div className="soda-price">
+              <span>Lata</span>
+              <strong>$25</strong>
+            </div>
+          </div>
+        </section>
 
-        <div className="gallery-grid">
-          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800&auto=format&fit=crop" />
-          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=800&auto=format&fit=crop" />
-          <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=800&auto=format&fit=crop" />
-          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop" />
-        </div>
-      </section>
+        <section className="orders" id="pedidos">
+          <p>Prepárate para saborear lo extraordinario</p>
+          <h2>Haz tu pedido y pasa por tu lonche favorito.</h2>
+          <div className="hero-buttons center">
+            <a className="button primary" href={whatsapp} target="_blank" rel="noreferrer">
+              Pedir por WhatsApp
+            </a>
+            <a className="button outline" href={maps} target="_blank" rel="noreferrer">
+              Ver ubicación
+            </a>
+          </div>
+        </section>
+      </main>
 
-      <section className="reviews">
-        <p className="section-label">Opiniones</p>
-        <h2>Clientes felices</h2>
-
-        <div className="review-grid">
-          <Review text="Excelente sabor y muy buena atención." name="Juan Pérez" />
-          <Review text="La mejor hamburguesa de la zona." name="María López" />
-          <Review text="Rápido, rico y buen precio." name="Carlos Medina" />
-        </div>
-      </section>
-
-      <section className="location" id="ubicacion">
+      <footer className="footer">
         <div>
-          <p className="section-label">Ubicación</p>
-          <h2>Ven a visitarnos</h2>
-          <p>Estamos listos para atenderte o preparar tu pedido para llevar.</p>
-          <a href="https://maps.google.com" target="_blank">Abrir en Google Maps</a>
+          <h3>La Lonche</h3>
+          <p>Menú de lonches y bebidas</p>
         </div>
-
-        <iframe
-          title="Mapa"
-          src="https://www.google.com/maps?q=Guadalajara,Jalisco&output=embed"
-          loading="lazy"
-        ></iframe>
-      </section>
-
-      <section className="cta">
-        <h2>¿Se te antojó?</h2>
-        <p>Haz tu pedido por WhatsApp y lo preparamos para ti.</p>
-        <a href={whatsapp} target="_blank">Ordenar ahora</a>
-      </section>
-
-      <footer>
-        <h3>Sabor Local</h3>
-        <p>Comida deliciosa, rápida y hecha con cariño.</p>
-        <p>© 2026 Sabor Local. Todos los derechos reservados.</p>
+        <div>
+          <strong>WhatsApp editable</strong>
+          <a href={whatsapp} target="_blank" rel="noreferrer">333 000 0000</a>
+        </div>
+        <div>
+          <strong>Ubicación editable</strong>
+          <a href={maps} target="_blank" rel="noreferrer">Abrir mapa</a>
+        </div>
       </footer>
 
-      <a className="whatsapp" href={whatsapp} target="_blank">
+      <a className="floating-whatsapp" href={whatsapp} target="_blank" rel="noreferrer" aria-label="Pedir por WhatsApp">
         💬
       </a>
     </div>
   );
 }
 
-function FoodCard({ img, title, desc, price }) {
+function MenuCard({ name, description, price, image }) {
   return (
-    <div className="food-card">
-      <img src={img} />
-      <div>
-        <h3>{title}</h3>
-        <p>{desc}</p>
-        <span>{price}</span>
+    <article className="menu-card">
+      <div className="card-image" style={{ "--image": `url(${image})` }}>
+        <span>La Lonche</span>
       </div>
+      <div className="card-body">
+        <h3>{name}</h3>
+        <p>{description}</p>
+        <strong>{price}</strong>
+      </div>
+    </article>
+  );
+}
+
+function PricePill({ label, price }) {
+  return (
+    <div className="price-pill">
+      <span>{label}</span>
+      <strong>{price}</strong>
     </div>
   );
 }
 
-function Review({ text, name }) {
-  return (
-    <div className="review">
-      <div>⭐⭐⭐⭐⭐</div>
-      <p>“{text}”</p>
-      <strong>- {name}</strong>
-    </div>
-  );
-}
+export default App;
